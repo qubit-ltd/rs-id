@@ -143,9 +143,9 @@ dependencies = [
 
 [[package]]
 name = "qubit-id"
-version = "0.7.8"
+version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bb7a0250f2c8e27efd0c2988211e1926b82c58fe334ffbdc0ff7b7668b546db"
+checksum = "d3ce720b0282911900796aa918cd2f7dd41689363616ab600a2adf4bf4c0555d"
 dependencies = [
  "parking_lot",
  "qubit-clock",
