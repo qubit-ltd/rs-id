@@ -124,7 +124,6 @@ fn test_dispatch_output_parser_rejects_invalid_results() {
 }
 
 #[test]
-#[ignore = "run once by the project hook"]
 fn test_review_benchmark_dispatch() {
     let manifest_dir = env!("CARGO_MANIFEST_DIR");
     let run_id = std::time::SystemTime::now()

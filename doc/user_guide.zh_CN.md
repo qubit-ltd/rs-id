@@ -126,7 +126,6 @@ qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"]
 
 根据实现不同，必需的构造身份分别称为 `host`、`node_id` 或 `machine_id`：
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use qubit_id::{ClassicalSnowflakeGenerator, IdGenerationError};
 
@@ -146,7 +145,6 @@ E + 10.5 秒时，采用相同 host 和布局的秒精度生成器，若 epoch �
 评估与历史 ID 的重叠。需要隔离时，应由外部分区或存储命名空间承担。与既有命名空间互操作时，
 应让生成器和解码器采用兼容的 epoch 与布局语义。
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use qubit_id::IdGenerationError;
 use qubit_id::SnowflakeGenerator;
@@ -185,7 +183,6 @@ fn main() {
 `try_generate()` 返回重试结果，`generate()` 同步等待，`generate_async()` 异步等待；
 超过容忍度则返回 `ClockMovedBackwards`。如果部署需要明确指定策略，可以这样设置：
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use std::time::Duration;
 use qubit_id::{ClassicalSnowflakeGenerator, IdGenerationError};
@@ -210,7 +207,6 @@ fn main() -> Result<(), IdGenerationError> {
 生成器 trait 使用 `Output` 与 `Error` 泛型参数，默认值分别为 `Id` 和
 `IdGenerationError`。因此，常见的同步注入边界可以简写为：
 
-<!-- qubit-id-example features="qubit-snowflake" mode="check" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{Id, IdGenerationError, IdGenerator, SnowflakeGenerator};
@@ -228,7 +224,6 @@ fn create_generator() -> Result<Arc<dyn IdGenerator<Id>>, IdGenerationError> {
 `WaitNextSlice` 表示生成操作确实可能等待下一时间片。五秒 timeout 是应用设置的总等待预算。
 `generate()` 是阻塞 API；异步流程应使用 `generate_async()`。
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;
@@ -256,7 +251,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 只有生成器返回 `RetryAfter` 时才通过 `Timer` 等待；其他生成错误、Timer 错误和 timeout
 错误都会传播给调用方。timeout 是应用设置的总等待预算。
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;
@@ -313,7 +307,6 @@ sequence 与 machine 位宽合计后，至少要为时间字段留下 32 位，�
 
 下面的可运行示例配置新的 Sonyflake 命名空间，并检查布局、编码字段和到期边界：
 
-<!-- qubit-id-example features="sonyflake" mode="run" -->
 ```rust
 use std::time::Duration;
 use qubit_id::{IdGenerationError, SonyflakeGenerator, SonyflakeLayout};
@@ -374,7 +367,6 @@ qubit-clock = "0.13"
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;

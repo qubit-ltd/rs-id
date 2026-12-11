@@ -111,7 +111,6 @@ The following service-local generator uses host `7` and returns a typed `Id`:
 choose `TimestampPrecision::Millisecond` explicitly when millisecond timestamp
 resolution is required.
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{Id, IdGenerationError, IdGenerator, SnowflakeGenerator};
@@ -146,7 +145,6 @@ The three layouts use typed `Id` values at their primary boundaries. Use raw
 methods only when interoperating with a protocol, database bit pattern, or
 another `u64` API:
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use qubit_id::ClassicalSnowflakeLayout;
 
@@ -253,7 +251,6 @@ dependency to use its parsing, formatting, version, and byte APIs. Async
 applications should place this synchronous call behind the blocking boundary
 provided by their chosen runtime:
 
-<!-- qubit-id-example features="uuid" mode="run" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{IdGenerationError, IdGenerator, UuidV4Generator};
@@ -289,21 +286,16 @@ cargo bench --no-default-features --features uuid --bench uuid_comparison
 
 ## Testing
 
-Ordinary tests validate Markdown metadata and document versions. The project
-hook runs the complete README and user guide examples once, compiles all
-benchmarks with every feature, and runs one short Qubit dispatch behavior check.
-That check verifies all 12 dispatch cases complete 128 operations; it is a
+The crate API examples run with `cargo test --doc`. The README and user guide
+examples run as external-consumer doctests with all features. The benchmark
+dispatch test verifies all 12 dispatch cases complete 128 operations; it is a
 correctness check, not a performance acceptance test:
 
 ```bash
-./.infra/project-ci-check.local.sh
+cargo test --locked --doc
+cargo test --locked --manifest-path tests/fixtures/markdown_examples/Cargo.toml --doc --all-features
+cargo test --locked --test mod --features qubit-snowflake test_review_benchmark_dispatch
 ```
-
-The hook uses the checked-in fixture lockfile. When intentionally updating its
-dependency resolution, run `cargo generate-lockfile --manifest-path
-tests/fixtures/markdown_examples/Cargo.toml`, review the lockfile change, then
-run the hook. After dependencies have been cached, the same run can be checked
-offline with `QUBIT_ID_MARKDOWN_OFFLINE=1 ./.infra/project-ci-check.local.sh`.
 
 ```bash
 # Run tests with the default feature set

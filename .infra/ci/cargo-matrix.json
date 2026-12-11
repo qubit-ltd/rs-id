@@ -91,6 +91,26 @@
       ]
     },
     {
+      "name": "markdown-documentation-doctests",
+      "manifestPath": "tests/fixtures/markdown_examples/Cargo.toml",
+      "allFeatures": true,
+      "commands": [
+        "doc-test"
+      ]
+    },
+    {
+      "name": "all-features-benches-check",
+      "packages": ["qubit-id"],
+      "allFeatures": true,
+      "benchTargets": [
+        "qubit_snowflake_throughput",
+        "uuid_comparison"
+      ],
+      "commands": [
+        "check"
+      ]
+    },
+    {
       "name": "all-features-clippy",
       "packages": ["qubit-id"],
       "allFeatures": true,

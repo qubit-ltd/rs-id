@@ -96,7 +96,8 @@ string paths also parse the generated value and require its decimal form to be
 canonical. The probe is outside the timed loop and does not count toward the
 128 operations. The short path prints all 12 completed counts and
 `dispatch-check passed`, then exits before sustained throughput or startup
-latency measurements. The project hook checks that exact case set and count.
+latency measurements. The `test_review_benchmark_dispatch` Cargo test checks
+that exact case set and count.
 Normal benchmark runs use the same dispatch operations with the full sample
 size and do not perform the extra result probes. This short check is a
 correctness check, not a performance acceptance test.

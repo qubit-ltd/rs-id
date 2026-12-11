@@ -97,7 +97,6 @@ tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 `SnowflakeGenerator::new` 默认使用 Sequential 模式和秒精度；需要毫秒级时间戳
 时，应通过 Builder 显式选择 `TimestampPrecision::Millisecond`。
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{Id, IdGenerationError, IdGenerator, SnowflakeGenerator};
@@ -129,7 +128,6 @@ fn main() -> Result<(), IdGenerationError> {
 三种布局的主要边界都使用类型化的 `Id`。只有在与协议、数据库位模式或其他 `u64` API
 互操作时，才使用 raw 方法：
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use qubit_id::ClassicalSnowflakeLayout;
 
@@ -220,7 +218,6 @@ Manual Timer observer 可以先确认 deadline 已注册，再推进逻辑时钟
 `UuidV4Generator` 返回 `uuid::Uuid`。应用应直接从 `uuid` 依赖导入 `Uuid`，使用其解析、
 格式化、版本和字节 API。异步应用应使用所选运行时提供的阻塞边界包装同步调用：
 
-<!-- qubit-id-example features="uuid" mode="run" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{IdGenerationError, IdGenerator, UuidV4Generator};
@@ -256,16 +253,13 @@ cargo bench --no-default-features --features uuid --bench uuid_comparison
 
 ## 测试
 
-普通测试会检查 Markdown 元数据与文档版本。项目 hook 会执行一次 README 和用户手册中的完整示例、以全部 feature 编译所有 benchmark，并运行一次短程 Qubit 分发行为检查。该检查验证 12 个分发路径各完成 128 次操作；这是正确性检查，不是性能验收：
+crate API 示例通过 `cargo test --doc` 运行。README 和用户手册示例通过外部 consumer doctest 在全部 feature 下运行。benchmark 分发测试验证 12 个分发路径各完成 128 次操作；这是正确性检查，不是性能验收：
 
 ```bash
-./.infra/project-ci-check.local.sh
+cargo test --locked --doc
+cargo test --locked --manifest-path tests/fixtures/markdown_examples/Cargo.toml --doc --all-features
+cargo test --locked --test mod --features qubit-snowflake test_review_benchmark_dispatch
 ```
-
-hook 使用仓库固定的 fixture lockfile。若要有意更新依赖解析结果，可运行
-`cargo generate-lockfile --manifest-path tests/fixtures/markdown_examples/Cargo.toml`，审查 lockfile
-变更后再运行 hook。依赖已缓存后，可通过 `QUBIT_ID_MARKDOWN_OFFLINE=1
-./.infra/project-ci-check.local.sh` 检查离线执行。
 
 ```bash
 # 使用默认 feature 集运行测试

@@ -142,7 +142,6 @@ qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"]
 The required constructor identity is called `host`, `node_id`, or `machine_id`
 according to the selected implementation:
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use qubit_id::{ClassicalSnowflakeGenerator, IdGenerationError};
 
@@ -166,7 +165,6 @@ values, and use an external partition or storage namespace when isolation is
 required. When interoperating with an existing namespace, configure compatible
 epoch and layout semantics on every decoder and generator.
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use qubit_id::IdGenerationError;
 use qubit_id::SnowflakeGenerator;
@@ -210,7 +208,6 @@ observed rollback is an error. A rollback within the configured tolerance makes
 returns `ClockMovedBackwards`. Set the tolerance explicitly when this policy
 needs to be part of the deployment configuration:
 
-<!-- qubit-id-example features="classic-snowflake" mode="run" -->
 ```rust
 use std::time::Duration;
 use qubit_id::{ClassicalSnowflakeGenerator, IdGenerationError};
@@ -241,7 +238,6 @@ The generator traits use generic `Output` and `Error` parameters. They default
 to `Id` and `IdGenerationError`, so the common synchronous injection boundary
 can be written as:
 
-<!-- qubit-id-example features="qubit-snowflake" mode="check" -->
 ```rust
 use std::sync::Arc;
 use qubit_id::{Id, IdGenerationError, IdGenerator, SnowflakeGenerator};
@@ -261,7 +257,6 @@ Tokio runtime, and `WaitNextSlice` means generation may actually wait for the
 next time slice. The five-second timeout is an application-level budget.
 `generate()` is a blocking API; use `generate_async()` for asynchronous work.
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;
@@ -290,7 +285,6 @@ Use `Timer` to wait only when the generator returns `RetryAfter`. Other
 generation, timer, and timeout errors propagate to the caller. The timeout is
 the application's total wait budget.
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;
@@ -356,7 +350,6 @@ the builder validates both before returning a generator. See
 This runnable example configures the new Sonyflake namespace and checks its
 layout, encoded fields, and expiration boundary:
 
-<!-- qubit-id-example features="sonyflake" mode="run" -->
 ```rust
 use std::time::Duration;
 use qubit_id::{IdGenerationError, SonyflakeGenerator, SonyflakeLayout};
@@ -424,7 +417,6 @@ qubit-clock = "0.13"
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 
-<!-- qubit-id-example features="qubit-snowflake" mode="run" -->
 ```rust
 use std::sync::Arc;
 use std::time::Duration;
