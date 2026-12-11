@@ -19,11 +19,12 @@ use std::thread;
 use std::time::Duration;
 use std::time::Instant;
 
-use super::process::ProcessOutcome;
-use super::process::run_with_timeout;
 use toml::Table;
 use toml::Value;
 use toml::from_str;
+
+use super::process::ProcessOutcome;
+use super::process::run_with_timeout;
 
 fn timestamp_nonce() -> u128 {
     std::time::SystemTime::now()
