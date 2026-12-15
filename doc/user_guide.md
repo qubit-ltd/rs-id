@@ -8,8 +8,8 @@ This guide is for service developers choosing an ID generator for a Rust
 application. It focuses on the three Snowflake-family generators in `qubit-id`:
 `ClassicalSnowflakeGenerator`, `SnowflakeGenerator`, and `SonyflakeGenerator`.
 It explains how the layouts affect capacity, ordering, storage compatibility,
-and deployment identity. The examples target the `qubit-id` 0.7 series (with
-0.7 as the version checked for this guide) and Rust 1.94 or later.
+and deployment identity. The examples target the `qubit-id` 0.8 series (with
+0.8 as the version checked for this guide) and Rust 1.100.1 or later.
 
 ## Conceptual model
 
@@ -112,7 +112,7 @@ Enable the default Qubit generator:
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
+qubit-id = "0.8"
 ```
 
 For an application that uses `TokioTimer`, declare the timer and runtime in the
@@ -120,8 +120,8 @@ application's own dependencies. These are not production features of `qubit-id`:
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = { version = "0.13", features = ["tokio"] }
+qubit-id = "0.8"
+qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 
@@ -129,14 +129,14 @@ Select a different Snowflake implementation with features:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
 ```
 
 Or choose Sonyflake:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
 ```
 
 The required constructor identity is called `host`, `node_id`, or `machine_id`
@@ -412,8 +412,8 @@ needed; Tokio's `time` feature is enabled on Tokio itself:
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = "0.13"
+qubit-id = "0.8"
+qubit-clock = "0.14"
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 

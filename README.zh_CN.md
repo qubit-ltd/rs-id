@@ -3,7 +3,7 @@
 [![Rust CI](https://github.com/qubit-ltd/rs-id/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-id/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-id/coverage-badge.json)](https://qubit-ltd.github.io/rs-id/coverage/)
 [![Crates.io](https://img.shields.io/crates/v/qubit-id.svg?color=blue)](https://crates.io/crates/qubit-id)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![English Document](https://img.shields.io/badge/Document-English-blue.svg)](README.md)
 
@@ -45,28 +45,28 @@ ID 生成器。它包含三种 Snowflake 系列布局和 UUID v4 生成器，提
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
+qubit-id = "0.8"
 ```
 
 可以独立选择其他算法：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
 ```
 
 选择 Sonyflake：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
 ```
 
 使用 UUID 的应用应直接依赖上游类型：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["uuid"] }
+qubit-id = { version = "0.8", default-features = false, features = ["uuid"] }
 uuid = { version = "1", features = ["v4"] }
 ```
 
@@ -74,7 +74,7 @@ uuid = { version = "1", features = ["v4"] }
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["serde"] }
+qubit-id = { version = "0.8", default-features = false, features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
@@ -86,8 +86,8 @@ serde_json = "1"
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = { version = "0.13", features = ["tokio"] }
+qubit-id = "0.8"
+qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 

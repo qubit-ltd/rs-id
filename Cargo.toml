@@ -1,13 +1,12 @@
 [package]
 name = "qubit-id"
-version = "0.7.10"
+version = "0.8.0"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
 license = "Apache-2.0"
 repository = "https://github.com/qubit-ltd/rs-id"
 description = "IoC-friendly Snowflake-family ID generators and synchronous UUID v4 generators"
-homepage = "https://github.com/qubit-ltd/rs-id"
 documentation = "https://docs.rs/qubit-id"
 readme = "README.md"
 keywords = ["id", "snowflake", "uuid", "sonyflake", "qubit"]
@@ -54,10 +53,10 @@ serde = ["dep:serde"]
 [dependencies]
 getrandom = { version = "^0.4", optional = true }
 parking_lot = { version = "^0.12", optional = true }
-qubit-clock = { version = "^0.13", optional = true }
 serde = { version = "^1.0", optional = true }
 thiserror = "^2.0"
 uuid = { version = "^1.29", optional = true }
+qubit-clock = { version = "^0.14", optional = true }
 
 [dev-dependencies]
 serde_json = "^1.0"
@@ -66,7 +65,7 @@ toml = "^1.2"
 tokio = { version = "^1.54", features = ["macros", "rt", "sync", "test-util", "time"] }
 uuid = { version = "^1.29", features = ["v4"] }
 
-qubit-clock = { version = "^0.13", features = ["test-util"] }
+qubit-clock = { version = "^0.14", features = ["test-util"] }
 
 [target.'cfg(any(unix, windows))'.dev-dependencies]
 process-wrap = { version = "^10.0", default-features = false, features = ["std", "process-group", "job-object"] }

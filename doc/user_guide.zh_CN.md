@@ -8,7 +8,7 @@
 `qubit-id` 中的三种 Snowflake 系列生成器：`ClassicalSnowflakeGenerator`、
 `SnowflakeGenerator` 和 `SonyflakeGenerator`。手册解释布局如何影响容量、排序、
 存储兼容性和部署身份，并给出选型、配置、错误处理和部署边界。示例面向
-`qubit-id` 0.7 系列（本手册核对基线为 0.7）和 Rust 1.94 及以上版本。
+`qubit-id` 0.8 系列（本手册核对基线为 0.8）和 Rust 1.100.1 及以上版本。
 
 ## 概念模型
 
@@ -97,7 +97,7 @@ Sonyflake 的低位顺序是 sequence 再 machine。因此在 elapsed time 相�
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
+qubit-id = "0.8"
 ```
 
 使用 `TokioTimer` 的应用应在应用自身依赖中声明 Timer 和运行时；它们不是
@@ -105,8 +105,8 @@ qubit-id = "0.7"
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = { version = "0.13", features = ["tokio"] }
+qubit-id = "0.8"
+qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 
@@ -114,14 +114,14 @@ tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
 ```
 
 也可以选择 Sonyflake：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
 ```
 
 根据实现不同，必需的构造身份分别称为 `host`、`node_id` 或 `machine_id`：
@@ -362,8 +362,8 @@ Tokio timer feature：
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = "0.13"
+qubit-id = "0.8"
+qubit-clock = "0.14"
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 

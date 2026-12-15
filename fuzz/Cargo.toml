@@ -10,8 +10,8 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "^0.4"
-qubit-id = { default-features = false, features = ["qubit-snowflake", "classic-snowflake", "sonyflake"] , version = "^0.7", path = "../" }
-qubit-clock = { version = "^0.13", features = ["test-util"] }
+qubit-id = { default-features = false, features = ["qubit-snowflake", "classic-snowflake", "sonyflake"] , version = "^0.8", path = "../" }
+qubit-clock = { version = "^0.14", features = ["test-util"] }
 
 [[bin]]
 name = "qubit_layout_round_trip"

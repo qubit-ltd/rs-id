@@ -3,7 +3,7 @@
 [![Rust CI](https://github.com/qubit-ltd/rs-id/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-id/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-id/coverage-badge.json)](https://qubit-ltd.github.io/rs-id/coverage/)
 [![Crates.io](https://img.shields.io/crates/v/qubit-id.svg?color=blue)](https://crates.io/crates/qubit-id)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![中文文档](https://img.shields.io/badge/文档-中文版-blue.svg)](README.zh_CN.md)
 
@@ -56,28 +56,28 @@ The default dependency enables Qubit Snowflake only:
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
+qubit-id = "0.8"
 ```
 
 Select another algorithm independently:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
 ```
 
 For Sonyflake:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
 ```
 
 For UUID applications, depend on the upstream type directly:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["uuid"] }
+qubit-id = { version = "0.8", default-features = false, features = ["uuid"] }
 uuid = { version = "1", features = ["v4"] }
 ```
 
@@ -85,7 +85,7 @@ For serialization with Serde:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.7", default-features = false, features = ["serde"] }
+qubit-id = { version = "0.8", default-features = false, features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
@@ -99,8 +99,8 @@ in the application itself:
 
 ```toml
 [dependencies]
-qubit-id = "0.7"
-qubit-clock = { version = "0.13", features = ["tokio"] }
+qubit-id = "0.8"
+qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
 
