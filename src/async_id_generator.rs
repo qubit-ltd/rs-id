@@ -103,7 +103,6 @@ where
     ///
     /// The returned future resolves to `Error` when the implementation cannot
     /// generate an identifier.
-    #[must_use]
     fn generate_async(&self) -> IdGenerationFuture<'_, Output, Error>;
 }
 

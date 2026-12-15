@@ -12,6 +12,7 @@ mod async_retry_cooperation_tests {
 
     use std::future::Future;
     use std::pin::Pin;
+    use std::pin::pin;
     use std::sync::Arc;
     use std::sync::atomic::AtomicUsize;
     use std::sync::atomic::Ordering;
@@ -103,7 +104,7 @@ mod async_retry_cooperation_tests {
         let clock = ManualMonotonicClock::new_shared();
         let timer = Arc::new(AdvancingFuseTimer::new(clock, 1, false));
         let generator = make_generator(Arc::clone(&timer));
-        let mut concrete = Box::pin(generator.generate_async());
+        let mut concrete = pin!(generator.generate_async());
         let (concrete_result, _) = poll_once(concrete.as_mut());
 
         assert!(matches!(
@@ -121,7 +122,7 @@ mod async_retry_cooperation_tests {
         let timer = Arc::new(AdvancingFuseTimer::new(clock, REGISTRATION_LIMIT, true));
         let generator = make_generator(Arc::clone(&timer));
         let dyn_generator: Arc<dyn AsyncIdGenerator<Id>> = Arc::new(generator);
-        let mut dynamic = Box::pin(dyn_generator.generate_async());
+        let mut dynamic = pin!(dyn_generator.generate_async());
         let (result, _) = poll_once(dynamic.as_mut());
 
         assert!(matches!(
@@ -157,7 +158,7 @@ mod async_retry_cooperation_tests {
         drop(cancelled);
 
         wall_clock.reanchor(epoch + Duration::from_millis(10));
-        let mut retry = Box::pin(generator.generate_async());
+        let mut retry = pin!(generator.generate_async());
         assert!(matches!(poll_once(retry.as_mut()).0, Poll::Ready(Ok(_))));
     }
 }
