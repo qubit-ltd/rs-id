@@ -45,28 +45,28 @@ ID 生成器。它包含三种 Snowflake 系列布局和 UUID v4 生成器，提
 
 ```toml
 [dependencies]
-qubit-id = "0.8"
+qubit-id = "^0.9"
 ```
 
 可以独立选择其他算法：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["classic-snowflake"] }
 ```
 
 选择 Sonyflake：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["sonyflake"] }
 ```
 
 使用 UUID 的应用应直接依赖上游类型：
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["uuid"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["uuid"] }
 uuid = { version = "1", features = ["v4"] }
 ```
 
@@ -74,7 +74,7 @@ uuid = { version = "1", features = ["v4"] }
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["serde"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
@@ -86,7 +86,7 @@ serde_json = "1"
 
 ```toml
 [dependencies]
-qubit-id = "0.8"
+qubit-id = "^0.9"
 qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```

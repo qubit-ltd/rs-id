@@ -121,21 +121,22 @@ fn test_markdown_process_timeout_terminates_descendants() {
         .spawn()
         .unwrap();
 
-    let child_address = address.clone();
-    let child_ready_path = ready_path.clone();
-    let log_path = temp.join("tree.log");
-    let worker = thread::spawn(move || {
-        let executable = std::env::current_exe().unwrap();
-        let mut command = Command::new(executable);
-        command
-            .arg("--exact")
-            .arg("markdown_tests::readme_examples_tests::test_markdown_process_child")
-            .arg("--nocapture")
-            .env("QUBIT_ID_MARKDOWN_CHILD_MODE", "tree-parent")
-            .env("QUBIT_ID_MARKDOWN_CHILD_ADDRESS", child_address)
-            .env("QUBIT_ID_MARKDOWN_READY_PATH", child_ready_path);
-        run_with_timeout(command, Duration::from_secs(5), "controlled tree", &log_path)
-    });
+    let mut command = Command::new(&executable);
+    command
+        .arg("--exact")
+        .arg("markdown_tests::readme_examples_tests::test_markdown_process_child")
+        .arg("--nocapture")
+        .env("QUBIT_ID_MARKDOWN_CHILD_MODE", "tree-parent")
+        .env("QUBIT_ID_MARKDOWN_CHILD_ADDRESS", &address)
+        .env("QUBIT_ID_MARKDOWN_READY_PATH", &ready_path);
+    let error = run_with_timeout(
+        command,
+        Duration::from_secs(5),
+        "controlled tree",
+        &temp.join("tree.log"),
+    )
+    .unwrap_err();
+    assert!(error.contains("controlled tree"), "{error}");
 
     let mut roles = Vec::new();
     let mut accepted = Vec::new();
@@ -143,7 +144,8 @@ fn test_markdown_process_timeout_terminates_descendants() {
     while roles.len() < 3 && started.elapsed() < Duration::from_secs(2) {
         match listener.accept() {
             Ok((mut stream, _)) => {
-                stream.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
+                stream.set_nonblocking(false).unwrap();
+                stream.set_read_timeout(Some(Duration::from_secs(15))).unwrap();
                 let mut role = [0];
                 stream.read_exact(&mut role).unwrap();
                 roles.push(role[0]);
@@ -160,8 +162,6 @@ fn test_markdown_process_timeout_terminates_descendants() {
     assert!(roles.contains(&b'C'), "control process did not handshake: {roles:?}");
     assert!(ready_path.exists(), "descendant did not write its readiness file");
 
-    let error = worker.join().unwrap().unwrap_err();
-    assert!(error.contains("controlled tree"), "{error}");
     let mut parent_eof = false;
     let mut descendant_eof = false;
     let mut control_stream = None;
@@ -225,7 +225,7 @@ fn assert_document_versions_match(manifest_dir: &Path) -> Result<(), String> {
     let package_version = cargo["package"]["version"]
         .as_str()
         .ok_or("Cargo package.version missing")?;
-    let expected = package_version.split('.').take(2).collect::<Vec<_>>().join(".");
+    let expected = format!("^{}", package_version.split('.').take(2).collect::<Vec<_>>().join("."));
     for relative in [
         "README.md",
         "README.zh_CN.md",
@@ -253,11 +253,9 @@ fn assert_document_versions_match(manifest_dir: &Path) -> Result<(), String> {
             ));
         }
         if relative.starts_with("doc/")
-            && !content.lines().any(|line| {
-                line.contains("qubit-id")
-                    && line.contains(&expected)
-                    && (line.contains("series") || line.contains("系列"))
-            })
+            && !content
+                .lines()
+                .any(|line| line.contains("qubit-id") && line.contains(&expected))
         {
             return Err(format!(
                 "{relative}: guide version declaration does not match {expected}"

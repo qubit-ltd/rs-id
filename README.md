@@ -56,28 +56,28 @@ The default dependency enables Qubit Snowflake only:
 
 ```toml
 [dependencies]
-qubit-id = "0.8"
+qubit-id = "^0.9"
 ```
 
 Select another algorithm independently:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["classic-snowflake"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["classic-snowflake"] }
 ```
 
 For Sonyflake:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["sonyflake"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["sonyflake"] }
 ```
 
 For UUID applications, depend on the upstream type directly:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["uuid"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["uuid"] }
 uuid = { version = "1", features = ["v4"] }
 ```
 
@@ -85,7 +85,7 @@ For serialization with Serde:
 
 ```toml
 [dependencies]
-qubit-id = { version = "0.8", default-features = false, features = ["serde"] }
+qubit-id = { version = "^0.9", default-features = false, features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
@@ -99,7 +99,7 @@ in the application itself:
 
 ```toml
 [dependencies]
-qubit-id = "0.8"
+qubit-id = "^0.9"
 qubit-clock = { version = "0.14", features = ["tokio"] }
 tokio = { version = "1.54", features = ["macros", "rt", "time"] }
 ```
